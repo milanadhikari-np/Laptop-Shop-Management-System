@@ -1,0 +1,8 @@
+Dell Inspiron 15,Dell,650,18,Intel i5,Intel UHD
+HP Pavilion 14,HP,750,13,Intel i7,Intel Iris Xe
+Lenovo IdeaPad 3,Lenovo,550,25,Ryzen 5,AMD Radeon
+Acer Aspire 5,Acer,600,10,Intel i5,NVIDIA MX550
+Asus VivoBook 15,Asus,700,18,Ryzen 7,AMD Radeon
+Samsung Galaxy Book 4,Samsung,900,10,Intel i7,Intel Iris Xe
+Microsoft Surface Laptop,Microsoft,1100,8,Snapdragon X,Adreno
+Razer Blade 15,Razer,1800,5,Intel i9,NVIDIA RTX 4060
