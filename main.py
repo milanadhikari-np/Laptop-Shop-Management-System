@@ -24,12 +24,29 @@ def save_laptops(laptops):
 
 # Read manufacturer records from file
 def read_manufacturer():
+
     manufacturer = []
+    restocked = False                      
+
     with open("manufacturer.txt", "r") as file:
+
         for line in file:
+
             if line.strip():
                 manufacturer.append([x.strip() for x in line.split(",")])
-    return manufacturer
+
+    # NEW: auto restock when stock is less than 10
+    for item in manufacturer:
+
+        if int(item[3]) < 10:
+            item[3] = "50"
+            restocked = True
+            print(f"{item[0]} has been restocked to 50.")
+
+    if restocked:
+        save_manufacturer(manufacturer)
+
+    return manufacturer                    
 
 
 # Save manufacturer records to file
