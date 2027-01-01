@@ -1,8 +1,9 @@
 Razer Blade,Razer,2000,13,i7 7th Gen,GTX 3060
 XPS,Dell,1976,9,i5 9th Gen,GTX 3070
-Alienware,Alienware,1978,26,i5 9th Gen,GTX 3070
+Alienware,Alienware,1978,22,i5 9th Gen,GTX 3070
 Swift 7,Acer,900,8,i5 9th Gen,GTX 3070
 Macbook Pro 16,Apple,3500,10,i5 9th Gen,GTX 3070
-Dell Inspiron 15,Dell,650,2,Intel i5,Intel UHD
+Dell Inspiron 15,Dell,650,17,Intel i5,Intel UHD
 Samsung Galaxy Book 4,Samsung,900,2,Intel i7,Intel Iris Xe
-HP Pavilion 14,HP,750,2,Intel i7,Intel Iris Xe
+HP Pavilion 14,HP,750,3,Intel i7,Intel Iris Xe
+Razer Blade 15,Razer,1800,3,Intel i9,NVIDIA RTX 4060
