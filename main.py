@@ -7,58 +7,42 @@ WIDTH = 76
 
 # Read laptop records from file
 def read_laptops():
-
     laptops = []
-
     with open("laptops.txt", "r") as file:
-
         for line in file:
-
             if line.strip():
                 laptops.append([x.strip() for x in line.split(",")])
-
     return laptops
 
 
 # Save laptop records to file
 def save_laptops(laptops):
-
     with open("laptops.txt", "w") as file:
-
         for item in laptops:
             file.write(",".join(item) + "\n")
 
 
 # Read manufacturer records from file
 def read_manufacturer():
-
     manufacturer = []
-
     with open("manufacturer.txt", "r") as file:
-
         for line in file:
-
             if line.strip():
                 manufacturer.append([x.strip() for x in line.split(",")])
-
     return manufacturer
 
 
 # Save manufacturer records to file
 def save_manufacturer(manufacturer):
-
     with open("manufacturer.txt", "w") as file:
-
         for item in manufacturer:
             file.write(",".join(item) + "\n")
 
 
 # Display available laptops
 def display_laptops(laptops):
-
     print("\nAVAILABLE LAPTOPS")
     print("-" * 110)
-
     print(
         f"{'ID':<5}"
         f"{'Name':<30}"
@@ -70,9 +54,7 @@ def display_laptops(laptops):
     )
 
     print("-" * 110)
-
     for i, laptop in enumerate(laptops, 1):
-
         print(
             f"{i:<5}"
             f"{laptop[0]:<30}"
@@ -82,29 +64,25 @@ def display_laptops(laptops):
             f"{laptop[4]:<18}"
             f"{laptop[5]}"
         )
-
     print("-" * 110)
 
 
 # Print receipt row with proper alignment
 def print_receipt_row(content):
-
     content = str(content)
-
     # Keep content within the receipt width
     content = content[:WIDTH]
-
     # Automatically align the right border
     print("║" + content.ljust(WIDTH) + "║")
 
 
+
+
 # Sell laptops to customer
 def sell_laptop(laptops):
-
     if not laptops:
         print("No laptops available!")
         return
-
     customer_name = input("\nEnter customer name: ").strip()
 
     if not customer_name:
@@ -117,35 +95,49 @@ def sell_laptop(laptops):
     while True:
 
         display_laptops(laptops)
-
         try:
 
-            laptop_id = int(input("\nEnter laptop ID to sell: "))
+            laptop_id = int(input("\nEnter laptop ID to sell (0 to finish): "))
+
+            if laptop_id == 0:
+                break
 
             if laptop_id < 1 or laptop_id > len(laptops):
                 print("Invalid laptop ID!")
                 continue
 
             laptop = laptops[laptop_id - 1]
+            stock = int(laptop[3])
+            quantity = 0
 
-            quantity = int(input("Enter quantity to sell: "))
+            if stock > 0:
+                quantity = int(input("Enter quantity to sell: "))
 
-            if quantity <= 0:
-                print("Quantity must be greater than zero!")
-                continue
-
-            if quantity > int(laptop[3]):
-                print("Not enough stock available!")
-                continue
+                if quantity <= 0:
+                    print("Quantity must be greater than zero!")
+                    continue
 
         except ValueError:
-
             print("Please enter a valid number!")
             continue
 
+        # Check stock
+        if stock == 0 or quantity > stock:
+
+            if stock == 0:
+                print(f"\n{laptop[0]} is OUT OF STOCK!")
+            else:
+                print(f"\nNot enough stock! Only {stock} available.")
+
+            anothers = input("\nDo you want to see available other laptops? (yes/no): ").lower().strip()
+            
+            if anothers != "yes":
+                        break
+
+            # Show the list again so the sale can continue
+            continue
         # Calculate total price
         total = float(laptop[2]) * quantity
-
         # Reduce laptop stock
         laptop[3] = str(int(laptop[3]) - quantity)
 
@@ -162,12 +154,13 @@ def sell_laptop(laptops):
 
         print("\nLaptop added to customer purchase!")
 
-        another = input(
-            "\nDo you want to purchase another laptop? (yes/no): "
-        ).lower().strip()
+        another = input("\nDo you want to purchase another laptop? (yes/no): ").lower().strip()
 
         if another != "yes":
             break
+        if not purchased_items:            
+            print("No sale made.")         
+            return 
 
     # Save updated laptop stock
     save_laptops(laptops)
@@ -192,9 +185,7 @@ def sell_laptop(laptops):
     print_receipt_row(f" Invoice No : {invoice_no}")
     print_receipt_row(f" Customer   : {customer_name}")
 
-    print_receipt_row(
-        f" Date       : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
-    )
+    print_receipt_row(f" Date       : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
     print("╠" + "═" * WIDTH + "╣")
 
@@ -225,9 +216,7 @@ def sell_laptop(laptops):
     print("╠" + "═" * WIDTH + "╣")
 
     # Display total items
-    print_receipt_row(
-        f"{'Total Items:':>57} {len(purchased_items)}"
-    )
+    print_receipt_row(f"{'Total Items:':>57} {len(purchased_items)}")
 
     # Display total quantity
     print_receipt_row(
@@ -245,22 +234,26 @@ def sell_laptop(laptops):
     print("╠" + "═" * WIDTH + "╣")
 
     # Thank you message
-    print_receipt_row(
-        "Thank You For Shopping With Us!".center(WIDTH)
-    )
+    print_receipt_row("Thank You For Shopping With Us!".center(WIDTH))
 
-    print_receipt_row(
-        "We Hope To See You Again!".center(WIDTH)
-    )
+    print_receipt_row("We Hope To See You Again!".center(WIDTH))
 
     print("╚" + "═" * WIDTH + "╝")
 
 
+
+
+
+
+
+
+
 # Purchase laptops from manufacturer
 
-def purchase_laptop(laptops):
+def purchase_laptop(laptops,laptop_name=None):
 
     manufacturer = read_manufacturer()
+    
 
     if not manufacturer:
         print("No laptops available from manufacturer!")
@@ -269,7 +262,28 @@ def purchase_laptop(laptops):
     display_laptops(manufacturer)
 
     try:
-        laptop_id = int(input("\nEnter manufacturer laptop ID: "))
+
+        if laptop_name is None:
+            # Normal purchase from the main menu
+            display_laptops(manufacturer)
+            laptop_id = int(input("\nEnter manufacturer laptop ID: "))
+
+        else:
+            # Find the out-of-stock laptop automatically
+            for i, item in enumerate(manufacturer, 1):
+                if item[0] == laptop_name:
+
+                    if int(item[3]) == 0:
+                        print("Not enough item! Manufacturer is out of stock.")
+                        return
+
+                    laptop_id = i
+                    print(f"Manufacturer stock of {laptop_name}: {item[3]}")
+                    break
+            else:
+                print("Not enough item! Manufacturer does not have this laptop.")
+                return
+
         quantity = int(input("Enter quantity to purchase: "))
 
     except ValueError:
@@ -344,8 +358,8 @@ def purchase_laptop(laptops):
     receipt_border()
 
     receipt_line(f"Invoice No : {invoice_no}")
-    receipt_line("Buyer      : LAPTOP SHOP")
-    receipt_line("Seller     : Manufacturer")
+    receipt_line("Buyer       : LAPTOP SHOP")
+    receipt_line("Seller      : Manufacturer")
     receipt_line(f"Date       : {date}")
 
     receipt_border()
